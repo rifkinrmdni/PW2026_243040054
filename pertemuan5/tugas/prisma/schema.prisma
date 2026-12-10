@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Task {
+  id        Int      @id @default(autoincrement()) // Tipe Int: ID unik otomatis
+  title     String                                // Tipe String: Judul tugas mahasiswa
+  course    String                                // Tipe String: Nama mata kuliah
+  isDone    Boolean  @default(false)              // Tipe Boolean: Status selesai
+  createdAt DateTime @default(now())              // Tipe DateTime: Waktu dibuat otomatis
+}
